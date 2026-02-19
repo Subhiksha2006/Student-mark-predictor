@@ -134,6 +134,37 @@ Based on the trained model:
 - 8 hours study → ~85% marks
 - 10 hours study → ~100% marks
 
+## Deployment
+
+### Render Deployment
+
+This application is ready for deployment on Render with proper port configuration.
+
+#### Option 1: Using render.yaml (Recommended)
+1. Push your code to a Git repository
+2. Connect your repository to Render
+3. Render will automatically detect the `render.yaml` file and configure the deployment
+
+#### Option 2: Using Procfile
+1. Push your code to a Git repository  
+2. Create a new Web Service on Render
+3. Connect your repository
+4. Set the following environment variables:
+   - `PORT`: 10000 (or any port you prefer)
+   - `FLASK_ENV`: production
+5. Set the start command to: `python app.py`
+
+#### Environment Variables
+- `PORT`: Port number for the application (default: 5000)
+- `FLASK_ENV`: Environment mode (development/production, default: production)
+
+### Local Development
+```bash
+# Set development environment
+export FLASK_ENV=development
+python app.py
+```
+
 ## License
 
 This project is open source and available under the MIT License.

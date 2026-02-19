@@ -84,4 +84,11 @@ def api_predict():
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Get port from environment variable (for Render deployment) or use default
+    port = int(os.environ.get('PORT', 5000))
+    
+    # Run the app
+    # In production (like Render), debug should be False
+    debug_mode = os.environ.get('FLASK_ENV') == 'development'
+    
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)
